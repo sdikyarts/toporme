@@ -41,4 +41,4 @@ Apply the Neon migrations with `npm run db:migrate`. For participants with saved
 
 Each 30-minute window starts when the participant first enters the chapter, including its title screen. Refreshing keeps the same window. Elapsed time includes time away from the tab. The first attempt stays on record after a skip, completion, or expiry.
 
-Set `CLARITY_PROJECT_ID` in `.env.local` for a local pilot and in the deployment environment for a hosted study. Clarity loads on chapter routes for consenting participants whose current progress is in the study chapters. In Clarity, open **Heatmaps → Click maps** and filter by `/pengantar`, `/tutorial`, or `/latihan`.
+The Vercel `pilot` preview uses the LogRocket project `xwafee/toporme`. Set `LOGROCKET_APP_ID` in `.env.local` for local testing or in the deployment environment for another hosted study. LogRocket records chapter routes for consenting participants whose current progress is in the study chapters. In LogRocket, create click heatmaps for `/pengantar`, `/tutorial`, or `/latihan`.

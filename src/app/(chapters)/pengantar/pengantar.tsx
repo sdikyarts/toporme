@@ -6,9 +6,12 @@ const chapterPages = [ChapterTitle, Definisi, Langkah];
 export const panelNames = ["judul", "definisi", "langkah"];
 
 export default function Pengantar({ activePage }: { activePage: number }) {
-    return chapterPages.map((Panel, index) => (
-        <div className="chapter-panel" inert={index !== activePage} key={panelNames[index]}>
-            <Panel active={index === activePage} />
+    const Panel = chapterPages[activePage];
+    if (!Panel) return null;
+
+    return (
+        <div className="chapter-panel" key={panelNames[activePage]}>
+            <Panel active />
         </div>
-    ));
+    );
 }

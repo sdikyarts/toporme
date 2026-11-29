@@ -9,14 +9,19 @@ type TutorialProps = TutorialStepProps & {
 };
 
 export default function Tutorial({ activePage, ...stepProps }: TutorialProps) {
-    return (
-        <>
-            <div className="chapter-panel" inert={activePage !== 0}>
+    if (activePage === 0) {
+        return (
+            <div className="chapter-panel">
                 <ChapterTitle section="Bagian 2" title={tutorialTitle} />
             </div>
-            <section id={tutorialPanelName} className="chapter-panel" aria-label="Tutorial step" inert={activePage !== 1}>
-                <TutorialStep {...stepProps} />
-            </section>
-        </>
+        );
+    }
+
+    if (activePage !== 1) return null;
+
+    return (
+        <section id={tutorialPanelName} className="chapter-panel" aria-label="Tutorial step">
+            <TutorialStep {...stepProps} />
+        </section>
     );
 }

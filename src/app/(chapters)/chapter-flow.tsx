@@ -8,6 +8,7 @@ import { advanceProgress, recordStepVisit, switchChapter } from "../progress-act
 import type { Progress } from "../progress";
 import type { AttemptOutcome } from "../usability";
 import { chapterTabTitles } from "./chapter-titles";
+import { trackStudyEvent, useStudyRecording } from "./study-recording";
 import { useChapterUsability } from "./use-chapter-usability";
 import { latihanTitle, useLatihan } from "./latihan/latihan";
 import { latihanPanelName } from "./latihan/latihan-state";
@@ -44,11 +45,12 @@ function replaceChapterPosition(url: URL, panel?: string, tutorialStage?: number
     if (url.href !== previous) window.history.replaceState(null, "", url);
 }
 
-export default function ChapterFlow({ progress: initialProgress, initialTutorialStage, initialLatihanOpen, storageScope }: {
+export default function ChapterFlow({ progress: initialProgress, initialTutorialStage, initialLatihanOpen, storageScope, recordingAppId }: {
     progress: Progress;
     initialTutorialStage?: number;
     initialLatihanOpen?: boolean;
     storageScope: string | null;
+    recordingAppId?: string;
 }) {
     const params = useSearchParams();
     const panel = params.get("panel");
@@ -76,6 +78,18 @@ export default function ChapterFlow({ progress: initialProgress, initialTutorial
     const lastPageIndex = panelNames.length - 1;
     const isLastPage = pageIndex === lastPageIndex;
     const isTutorialComplete = isTutorialPanel && tutorialStage === tutorialLastStage;
+    useStudyRecording({ appId: recordingAppId, participantId: storageScope });
+    const task = progress === "pengantar" ? "UT01" : progress === "tutorial" ? "UT02" : progress === "latihan" ? "UT03" : null;
+    const taskComplete = isLatihan ? latihan.canContinue : isTutorial ? isTutorialComplete && continuationReady : isLastPage;
+
+    useEffect(() => {
+        if (!recordingAppId || !storageScope || !task) return;
+        void (async () => {
+            await trackStudyEvent(storageScope, `${task} Started`);
+            if (taskComplete) await trackStudyEvent(storageScope, `${task} Completed`);
+        })();
+    }, [recordingAppId, storageScope, task, taskComplete]);
+
     const isSusContinuation = latihan.canContinue && progress === "latihan";
     const tutorialPercent = isTutorialPanel
         ? (Math.max(0, tutorialStage - layoutTour.length) / (tutorialLastStage - layoutTour.length)) * 100
@@ -220,6 +234,9 @@ export default function ChapterFlow({ progress: initialProgress, initialTutorial
             if (!destination) {
                 setError(true);
                 return;
+            }
+            if (outcome === "skipped" && recordingAppId && storageScope && task) {
+                void trackStudyEvent(storageScope, `${task} Skipped`);
             }
             window.history.pushState(null, "", path);
             window.scrollTo({ top: 0, behavior: "instant" });
