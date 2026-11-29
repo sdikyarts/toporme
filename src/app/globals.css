@@ -624,13 +624,6 @@ a.consent-form-button:hover {
   min-width: 0;
   min-height: 0;
   overflow: auto;
-  transition: opacity 220ms ease-out;
-}
-
-.chapter-panel[inert] {
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 220ms ease-out, visibility 0s 220ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -638,10 +631,6 @@ a.consent-form-button:hover {
     transition: none;
   }
 
-  .chapter-panel,
-  .chapter-panel[inert] {
-    transition: none;
-  }
 }
 
 .chapter-title {
@@ -973,9 +962,9 @@ a.consent-form-button:hover {
   }
 }
 
-.content-container:has(#tutorial-step:not([inert]) [data-tour-target]) .progress-bar-app-logo,
-.content-container:has(#tutorial-step:not([inert]) [data-tour-target]:not([data-tour-target="navigation"])) :is(.progress-bar-chapter, .page-footer),
-.content-container:has(#tutorial-step:not([inert]) [data-tour-target]:not([data-tour-target="skip"])) .progress-bar-container .chapter-button,
+.content-container:has(#tutorial-step [data-tour-target]) .progress-bar-app-logo,
+.content-container:has(#tutorial-step [data-tour-target]:not([data-tour-target="navigation"])) :is(.progress-bar-chapter, .page-footer),
+.content-container:has(#tutorial-step [data-tour-target]:not([data-tour-target="skip"])) .progress-bar-container .chapter-button,
 [data-tour-target]:not([data-tour-target="steps"]) .orme-content-left,
 [data-tour-target]:not([data-tour-target="graph"]) .graph-container,
 [data-tour-target]:is([data-tour-target="welcome"], [data-tour-target="navigation"], [data-tour-target="steps"], [data-tour-target="graph"], [data-tour-target="skip"]) .urutan-sorting-container,
@@ -988,7 +977,7 @@ a.consent-form-button:hover {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .content-container:has(#tutorial-step:not([inert])) :is(
+  .content-container:has(#tutorial-step) :is(
     .progress-bar-app-logo, .progress-bar-chapter, .page-footer,
     .orme-content-left, .graph-container, .urutan-sorting-container,
     .urutan-sorting-content > h1, .urutan-sorting-queue, .tutorial-graph-controls
@@ -996,7 +985,7 @@ a.consent-form-button:hover {
     transition: opacity 180ms ease;
   }
 
-  .content-container:has(#tutorial-step:not([inert])) :is(.progress-bar-container, .tutorial-graph-controls) .chapter-button {
+  .content-container:has(#tutorial-step) :is(.progress-bar-container, .tutorial-graph-controls) .chapter-button {
     transition: background-color 180ms ease, opacity 180ms ease;
   }
 }
@@ -1067,7 +1056,7 @@ a.consent-form-button:hover {
 
 #tutorial-step .chapter-button,
 #latihan-step .chapter-button,
-.content-container:has(#tutorial-step:not([inert])) :is(.progress-bar-container, .page-footer) .chapter-button {
+.content-container:has(#tutorial-step) :is(.progress-bar-container, .page-footer) .chapter-button {
   border-radius: var(--tutorial-button-radius, var(--sorting-radius));
 }
 
@@ -2160,12 +2149,6 @@ a.consent-form-button:hover {
     padding: clamp(8px, calc(2.5 * var(--layout-vw)), 24px);
   }
 
-  .chapter-panel[inert] {
-    position: absolute;
-    inset: 0;
-    margin: clamp(8px, calc(2.5 * var(--layout-vw)), 24px);
-  }
-
   #tutorial-step,
   #latihan-step {
     grid-template-rows: auto;
@@ -2258,20 +2241,14 @@ a.consent-form-button:hover {
   }
 }
 
-.page-content:has(> :is(#tutorial-step, #latihan-step):not([inert])) {
+.page-content:has(> :is(#tutorial-step, #latihan-step)) {
   --worksheet-page-padding: 32px;
   position: relative;
   padding: var(--worksheet-page-padding);
 }
 
-.page-content:has(> :is(#tutorial-step, #latihan-step):not([inert])) > .chapter-panel[inert] {
-  position: absolute;
-  inset: var(--worksheet-page-padding);
-  margin: 0;
-}
-
 @container app-viewport (max-width: 1050px) or (max-height: 760px) {
-  .page-content:has(> :is(#tutorial-step, #latihan-step):not([inert])) {
+  .page-content:has(> :is(#tutorial-step, #latihan-step)) {
     --worksheet-page-padding: clamp(8px, calc(2.5 * var(--layout-vw)), 24px);
     grid-template-rows: minmax(min-content, 1fr);
     min-height: 0;
