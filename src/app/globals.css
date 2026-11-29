@@ -1172,19 +1172,6 @@ a.consent-form-button:hover {
   --steps-fade-bottom: min(20px, 50%);
 }
 
-.langkah-langkah-scroll-area:has(> [data-fade-bottom])::after {
-  content: "";
-  position: absolute;
-  inset-block-start: calc(100% + 2px);
-  inset-inline-start: calc(50% - 4px);
-  width: 8px;
-  height: 8px;
-  border: solid var(--color-tailwind-slate-600);
-  border-width: 0 2px 2px 0;
-  rotate: 45deg;
-  pointer-events: none;
-}
-
 .langkah-langkah-scroll-thumb {
   position: absolute;
   inset-inline-end: 2px;
@@ -1287,10 +1274,6 @@ a.consent-form-button:hover {
   background-color: var(--color-tailwind-blue-300);
 }
 
-.urutan-sorting-container[data-compact] {
-  min-height: 0;
-}
-
 .urutan-sorting-content {
   --sorting-node-size: 40px;
   --sorting-queue-gap: 6px;
@@ -1319,31 +1302,6 @@ a.consent-form-button:hover {
   text-transform: uppercase;
 }
 
-.urutan-sorting-toggle {
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  width: 100%;
-  min-height: 44px;
-  border-radius: var(--sorting-queue-radius);
-  text-align: start;
-  cursor: pointer;
-}
-
-.urutan-sorting-toggle:focus-visible {
-  outline: 2px solid var(--color-tailwind-blue-900);
-  outline-offset: 2px;
-}
-
-.urutan-sorting-container:not([data-compact]) .urutan-sorting-toggle svg {
-  order: 1;
-}
-
-.urutan-sorting-toggle[aria-expanded="false"] svg {
-  flex: none;
-  rotate: 90deg;
-}
-
 .urutan-sorting-queue {
   display: flex;
   flex: 1;
@@ -1359,40 +1317,6 @@ a.consent-form-button:hover {
   grid-row: 2;
   border-radius: var(--sorting-queue-radius);
   background-color: var(--color-tailwind-blue-50);
-}
-
-.urutan-sorting-container[data-compact] .urutan-sorting-content {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 8px;
-}
-
-.urutan-sorting-container[data-compact] .urutan-sorting-content h1 {
-  width: auto;
-}
-
-.urutan-sorting-container[data-compact] .urutan-sorting-toggle {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.urutan-sorting-container[data-compact] .urutan-sorting-queue {
-  grid-column: 2;
-  grid-row: 1;
-  flex-wrap: nowrap;
-  min-height: 44px;
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-
-.urutan-sorting-queue:focus-visible {
-  outline: 2px solid var(--color-tailwind-blue-900);
-  outline-offset: -2px;
-}
-
-.urutan-sorting-container[data-compact] .tutorial-graph-controls {
-  flex-wrap: nowrap;
 }
 
 .graph-container {
@@ -2398,45 +2322,6 @@ a.consent-form-button:hover {
     justify-content: start;
   }
 
-}
-
-@container tutorial-sorting (max-width: 340px) {
-  .urutan-sorting-container[data-compact] .urutan-sorting-content {
-    --sorting-node-size: 24px;
-  }
-
-  .urutan-sorting-container[data-compact] .urutan-sorting-content,
-  .urutan-sorting-container[data-compact] :is(.tutorial-graph-controls, .tutorial-help-buttons) {
-    gap: 4px;
-  }
-
-  .urutan-sorting-container[data-compact] .urutan-sorting-content h1 {
-    max-width: 74px;
-    font-size: 13px;
-    line-height: 16px;
-  }
-
-  .urutan-sorting-container[data-compact] .urutan-sorting-queue {
-    padding-inline: 0;
-  }
-
-  .urutan-sorting-container[data-compact] .tutorial-queue-node > span {
-    font-size: 14px;
-    line-height: 16px;
-  }
-
-  .urutan-sorting-container[data-compact] .tutorial-check-button {
-    width: 44px;
-    padding: 0;
-  }
-
-  .urutan-sorting-container[data-compact] .tutorial-check-button > svg {
-    display: block;
-  }
-
-  .urutan-sorting-container[data-compact] .tutorial-check-button > span {
-    display: none;
-  }
 }
 
 @container app-viewport (max-width: 280px) {
