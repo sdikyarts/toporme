@@ -3,7 +3,6 @@ import FlowStep from "../flow-step";
 import { participantSessionId } from "../progress";
 import { isUsabilityChapter } from "../usability";
 import ChapterFlow from "./chapter-flow";
-import StudyRecording from "./study-recording";
 
 export default async function ChapterPage({
   step, initialTutorialStage, initialLatihanOpen,
@@ -16,13 +15,9 @@ export default async function ChapterPage({
   return (
     <FlowStep step={step} title={step}>
       {(progress, position) => (
-        <>
-          {storageScope && appId && position.researchConsent && isUsabilityChapter(position.progress) && (
-            <StudyRecording appId={appId} participantId={storageScope} />
-          )}
-          <ChapterFlow progress={progress} initialTutorialStage={initialTutorialStage}
-            initialLatihanOpen={initialLatihanOpen} storageScope={storageScope} />
-        </>
+        <ChapterFlow progress={progress} initialTutorialStage={initialTutorialStage}
+          initialLatihanOpen={initialLatihanOpen} storageScope={storageScope}
+          recordingAppId={position.researchConsent && isUsabilityChapter(position.progress) ? appId : undefined} />
       )}
     </FlowStep>
   );
